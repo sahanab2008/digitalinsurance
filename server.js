@@ -29,6 +29,8 @@ function render(view, title, url) {
 
 const app = express();
 app.disable('x-powered-by');
+// Render puts the visitor's address in a header. Elsewhere that header can't be trusted.
+if (process.env.RENDER) app.set('trust proxy', true);
 app.use(express.json({ limit: '20kb' }));
 app.use(express.static(path.join(root, 'public')));
 app.get('/vendor/chart.js', (_req, res) => res.sendFile(path.join(root, 'node_modules/chart.js/dist/chart.umd.min.js')));
@@ -43,9 +45,11 @@ app.post('/api/schemes/match', (req, res) => {
   res.json({ checkedOn, ...match(schemes, req.body) });
 });
 
-// At most 10 requests a minute per visitor, so nobody can burn through the Gemini quota.
+// Limits per minute. The header above can be faked, so the total cap is what protects the Gemini quota.
+const PER_VISITOR = 10, TOTAL = 60;
 const hits = new Map();
-setInterval(() => hits.clear(), 60_000).unref();
+let total = 0;
+setInterval(() => { hits.clear(); total = 0; }, 60_000).unref();
 
 app.post('/api/simplify', async (req, res) => {
   const text = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
@@ -53,8 +57,10 @@ app.post('/api/simplify', async (req, res) => {
   if (text.length > 4000) return res.status(400).json({ error: 'That is over 4,000 characters. Paste one clause at a time.' });
 
   const count = (hits.get(req.ip) ?? 0) + 1;
+  if (count > PER_VISITOR) return res.status(429).json({ error: 'That was a lot of clauses. Wait a minute and try again.' });
+  if (total >= TOTAL) return res.status(429).json({ error: 'The simplifier is busy right now. Wait a minute and try again.' });
   hits.set(req.ip, count);
-  if (count > 10) return res.status(429).json({ error: 'That was a lot of clauses. Wait a minute and try again.' });
+  total++;
 
   try {
     res.json(await simplify(text, { key: process.env.GEMINI_API_KEY, model: process.env.GEMINI_MODEL || undefined }));
