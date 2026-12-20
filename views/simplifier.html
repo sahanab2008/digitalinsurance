@@ -1,0 +1,19 @@
+<section class="band simplify">
+  <h1>Paste the fine print. Get it in plain English.</h1>
+  <div class="desk">
+    <form id="simplify">
+      <label for="clause">Text from your policy</label>
+      <textarea id="clause" maxlength="4000" rows="11" placeholder="Copy one clause or paragraph and paste it here"></textarea>
+      <div class="row">
+        <button type="submit" id="go">Simplify</button>
+        <button type="button" id="sample" class="plain">Use a sample clause</button>
+        <small id="chars">0 / 4,000</small>
+      </div>
+      <p class="hint">Remove names, policy numbers and phone numbers first. The text goes to Google's Gemini to be explained. We don't keep a copy.</p>
+    </form>
+    <div id="answer" class="answer" aria-live="polite">
+      <p class="waiting">You'll see three things here: what it means, the catch, and what to ask before you sign.</p>
+    </div>
+  </div>
+</section>
+<script type="module" src="/js/simplifier.js"></script>

@@ -1,0 +1,46 @@
+<section class="band wizard">
+  <div>
+    <h1>Find a scheme you can actually join</h1>
+    <p class="lede">Four questions about you. We check them against each scheme's rules and show what fits, what it costs and what the catch is.</p>
+  </div>
+  <form id="wizard" novalidate autocomplete="off">
+    <p id="step" tabindex="-1">Question 1 of 4</p>
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <fieldset>
+      <legend>What kind of work do you do?</legend>
+      <label><input type="radio" name="work" value="gig"> Freelancer or gig worker</label>
+      <label><input type="radio" name="work" value="salaried"> Salaried job</label>
+      <label><input type="radio" name="work" value="student"> Student</label>
+      <label><input type="radio" name="work" value="business"> Own business or shop</label>
+      <label><input type="radio" name="work" value="none"> Not earning right now</label>
+    </fieldset>
+    <fieldset class="two" hidden>
+      <legend>How old are you?</legend>
+      <label><input type="radio" name="age" value="18-19"> 18 to 19</label>
+      <label><input type="radio" name="age" value="20-25"> 20 to 25</label>
+      <label><input type="radio" name="age" value="26-35"> 26 to 35</label>
+      <label><input type="radio" name="age" value="36-40"> 36 to 40</label>
+      <label><input type="radio" name="age" value="41-50"> 41 to 50</label>
+      <label><input type="radio" name="age" value="51-65"> 51 to 65</label>
+      <label><input type="radio" name="age" value="66-69"> 66 to 69</label>
+      <label><input type="radio" name="age" value="70+"> 70 or over</label>
+    </fieldset>
+    <fieldset hidden>
+      <legend>What matters most to you? Pick any that fit.</legend>
+      <label><input type="checkbox" name="goals" value="retirement"> Income when I retire</label>
+      <label><input type="checkbox" name="goals" value="health"> Hospital bills</label>
+      <label><input type="checkbox" name="goals" value="family"> Protecting my family</label>
+      <label><input type="checkbox" name="goals" value="savings"> Safe long-term saving</label>
+    </fieldset>
+    <fieldset hidden>
+      <legend>Which of these is closest to you?</legend>
+      <label><input type="radio" name="income" value="low"> I earn ₹15,000 a month or less</label>
+      <label><input type="radio" name="income" value="middle"> I earn more, but pay no income tax</label>
+      <label><input type="radio" name="income" value="taxed"> I pay income tax, or have before</label>
+    </fieldset>
+    <p id="wizard-error" class="error" role="alert"></p>
+    <div class="row"><button type="button" id="back" class="plain" hidden>Back</button><button type="submit" id="next">Next</button></div>
+  </form>
+</section>
+<section class="band results" id="results" hidden tabindex="-1"></section>
+<script type="module" src="/js/schemes.js"></script>

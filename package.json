@@ -1,0 +1,19 @@
+{
+  "name": "chhatri",
+  "version": "1.0.0",
+  "description": "Plain-language help with insurance and retirement for young people in India",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.3",
+    "express": "^5.3.0"
+  }
+}

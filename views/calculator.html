@@ -1,0 +1,32 @@
+<section class="band calc">
+  <div class="calc-head">
+    <h1>Will you have enough to retire?</h1>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </div>
+  <div class="calc-grid">
+    <form id="sliders" class="sliders"></form>
+    <div>
+      <div class="chart-top">
+        <p class="key"><span class="k1">Your savings</span><span class="k2">What you paid in</span><span class="k3">What you need</span></p>
+        <label class="check"><input type="checkbox" id="today" autocomplete="off"> Show in today's money</label>
+      </div>
+      <div class="chart-box"><canvas id="chart" role="img" aria-label="Line chart of projected savings by age"></canvas></div>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </div>
+  <details>
+    <summary>What we assumed</summary>
+    <p>Savings grow 10% a year until you retire and 7% after that, before tax and fees. You keep saving the same amount every month, live to 85, and your spending rises with inflation the whole way. Real markets have bad years, so treat this as a direction and not a promise.</p>
+  </details>
+</section>
+
+<section class="band cover">
+  <div>
+    <h2>And if you weren't around?</h2>
+    <p>This is how much life cover the people who depend on you would need. If nobody relies on your income, you can probably skip it for now.</p>
+    <p class="cover-sum" aria-live="polite"><strong id="cover"></strong> <span id="cover-note"></span></p>
+  </div>
+  <form id="cover-sliders" class="sliders"></form>
+</section>
+<script src="/vendor/chart.js"></script>
+<script type="module" src="/js/calculator.js"></script>

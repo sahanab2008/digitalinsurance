@@ -1,0 +1,66 @@
+<section class="hero">
+  <div class="hero-text">
+    <h1>Demystifying your financial future</h1>
+    <p class="lede">Your umbrella has five panels. Answer for each one and see where the rain gets in.</p>
+    <form id="health"></form>
+  </div>
+  <div class="hero-art">
+    <svg id="umbrella" viewBox="0 0 560 600" role="img" aria-label="An umbrella sheltering a steel trunk from the rain"></svg>
+    <div class="score" aria-live="polite">
+      <strong id="score">?</strong><span>out of 100<br>financial health score</span>
+    </div>
+  </div>
+  <p id="advice" class="advice" aria-live="polite">Nothing is saved or sent. Each panel is worth 20 points. It's a starting point, not a verdict.</p>
+</section>
+
+<section class="band guides">
+  <h2>Read one before your chai goes cold</h2>
+  <div class="guide-grid">
+    <a class="guide lead" href="/guides/annuity">
+      <svg viewBox="0 0 420 190" aria-hidden="true">
+        <rect width="420" height="190" fill="#ffc629"/>
+        <path d="M0 150H420V190H0z" fill="#3a1230"/>
+        <path d="M34 62h92v88H34z" fill="#d92b1c"/><path d="M98 62h28v88H98z" fill="#a91d12"/>
+        <path d="M28 50h104v16H28z" fill="#f6eef2"/><path d="M62 56h36v4H62z" fill="#3a1230"/>
+        <g fill="#f6eef2" stroke="#3a1230" stroke-width="4"><circle cx="190" cy="132" r="16"/><circle cx="238" cy="132" r="16"/><circle cx="286" cy="132" r="16"/><circle cx="334" cy="132" r="16"/><circle cx="382" cy="132" r="16"/></g>
+        <g fill="#3a1230" font-size="17" font-weight="700" text-anchor="middle"><text x="190" y="138">₹</text><text x="238" y="138">₹</text><text x="286" y="138">₹</text><text x="334" y="138">₹</text><text x="382" y="138">₹</text></g>
+      </svg>
+      <h3>What is an annuity?</h3>
+      <p>You hand over one big amount and get a salary back for life. Here is when that is a good trade.</p>
+      <span class="time">2 minute read</span>
+    </a>
+    <a class="guide" href="/guides/scams">
+      <h3>3 signs of an insurance scam</h3>
+      <p>A deadline, a fee to release your own money, and one more that fools careful people.</p>
+      <span class="time">2 minute read</span>
+    </a>
+    <a class="guide" href="/guides/hospital-bill">
+      <h3>Why a ₹5 lakh policy may not pay ₹5 lakh</h3>
+      <p>Room rent limits, copayments and deductibles, worked through on one hospital bill.</p>
+      <span class="time">3 minute read</span>
+    </a>
+  </div>
+</section>
+
+<section class="band quiz" id="quiz">
+  <div class="quiz-text">
+    <h2>Would you fall for it?</h2>
+    <p>Three messages. Some look real, some want your money. We wrote these examples ourselves, using common tricks.</p>
+    <div id="quiz-side" aria-live="polite"></div>
+  </div>
+  <div class="phone">
+    <div class="phone-top"><span id="sender"></span><small id="count"></small></div>
+    <div class="phone-body"><p id="sms" class="sms"></p></div>
+    <div class="phone-btns"><button type="button" data-answer="scam">Scam</button><button type="button" data-answer="real">Looks real</button></div>
+  </div>
+</section>
+
+<section class="band next">
+  <h2>Now try it with your own numbers</h2>
+  <ul>
+    <li><a href="/calculator">Will I have enough to retire?</a><span>Move the sliders and see the gap in rupees a month.</span></li>
+    <li><a href="/schemes">Which schemes can I actually join?</a><span>Four questions, and we tell you what you don't qualify for too.</span></li>
+    <li><a href="/simplifier">What does this clause mean?</a><span>Paste the fine print and get it in everyday words.</span></li>
+  </ul>
+</section>
+<script type="module" src="/js/home.js"></script>
